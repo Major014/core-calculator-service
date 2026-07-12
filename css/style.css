@@ -1,0 +1,588 @@
+/* ==========================================================================
+   CosmoCalc Design System & Stylesheet
+   ========================================================================== */
+
+/* Theme Variables */
+:root {
+  /* Fonts */
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Shared Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shared Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+/* Dark Mode Variables (Default) */
+.dark-theme {
+  --bg-app: radial-gradient(circle at 50% 50%, #0d091a 0%, #050308 100%);
+  --bg-blob-1: rgba(147, 51, 234, 0.15); /* Purple blob */
+  --bg-blob-2: rgba(6, 182, 212, 0.15);  /* Cyan blob */
+  
+  --card-bg: rgba(20, 16, 32, 0.5);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 
+                 inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  
+  --display-bg: rgba(10, 8, 16, 0.4);
+  --display-text-main: #f8fafc;
+  --display-text-formula: #94a3b8;
+  
+  /* Keys Color Palette */
+  --key-digit-bg: rgba(255, 255, 255, 0.04);
+  --key-digit-text: #f1f5f9;
+  --key-digit-border: rgba(255, 255, 255, 0.03);
+  --key-digit-hover: rgba(255, 255, 255, 0.08);
+  
+  --key-operator-bg: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(147, 51, 234, 0.2) 100%);
+  --key-operator-text: #f472b6;
+  --key-operator-border: rgba(236, 72, 153, 0.3);
+  --key-operator-hover: linear-gradient(135deg, rgba(236, 72, 153, 0.3) 0%, rgba(147, 51, 234, 0.3) 100%);
+  --key-operator-glow: 0 0 15px rgba(236, 72, 153, 0.2);
+  
+  --key-action-bg: rgba(6, 182, 212, 0.1);
+  --key-action-text: #22d3ee;
+  --key-action-border: rgba(6, 182, 212, 0.2);
+  --key-action-hover: rgba(6, 182, 212, 0.18);
+  
+  --key-equals-bg: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --key-equals-text: #ffffff;
+  --key-equals-border: rgba(6, 182, 212, 0.4);
+  --key-equals-hover: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+  --key-equals-glow: 0 8px 20px rgba(6, 182, 212, 0.4);
+  
+  /* Interface UI elements */
+  --control-btn-bg: rgba(255, 255, 255, 0.05);
+  --control-btn-text: #94a3b8;
+  --control-btn-hover-bg: rgba(255, 255, 255, 0.1);
+  --control-btn-hover-text: #f8fafc;
+  
+  --history-drawer-bg: rgba(10, 8, 16, 0.95);
+  --history-item-hover: rgba(255, 255, 255, 0.03);
+  --history-item-border: rgba(255, 255, 255, 0.05);
+}
+
+/* Light Mode Variables */
+.light-theme {
+  --bg-app: radial-gradient(circle at 50% 50%, #f0f4f8 0%, #dbeafe 100%);
+  --bg-blob-1: rgba(147, 51, 234, 0.08);
+  --bg-blob-2: rgba(59, 130, 246, 0.08);
+  
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --card-shadow: 0 30px 60px rgba(15, 23, 42, 0.08), 
+                 inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  
+  --display-bg: rgba(255, 255, 255, 0.5);
+  --display-text-main: #0f172a;
+  --display-text-formula: #64748b;
+  
+  /* Keys Color Palette */
+  --key-digit-bg: rgba(255, 255, 255, 0.8);
+  --key-digit-text: #334155;
+  --key-digit-border: rgba(255, 255, 255, 0.9);
+  --key-digit-hover: #ffffff;
+  
+  --key-operator-bg: linear-gradient(135deg, rgba(219, 39, 119, 0.08) 0%, rgba(124, 58, 237, 0.08) 100%);
+  --key-operator-text: #db2777;
+  --key-operator-border: rgba(219, 39, 119, 0.15);
+  --key-operator-hover: linear-gradient(135deg, rgba(219, 39, 119, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%);
+  --key-operator-glow: 0 4px 10px rgba(219, 39, 119, 0.05);
+  
+  --key-action-bg: rgba(14, 116, 144, 0.08);
+  --key-action-text: #0e7490;
+  --key-action-border: rgba(14, 116, 144, 0.15);
+  --key-action-hover: rgba(14, 116, 144, 0.15);
+  
+  --key-equals-bg: linear-gradient(135deg, #0e7490 0%, #1d4ed8 100%);
+  --key-equals-text: #ffffff;
+  --key-equals-border: rgba(14, 116, 144, 0.2);
+  --key-equals-hover: linear-gradient(135deg, #095166 0%, #1e40af 100%);
+  --key-equals-glow: 0 8px 20px rgba(14, 116, 144, 0.3);
+  
+  /* Interface UI elements */
+  --control-btn-bg: rgba(0, 0, 0, 0.03);
+  --control-btn-text: #64748b;
+  --control-btn-hover-bg: rgba(0, 0, 0, 0.06);
+  --control-btn-hover-text: #0f172a;
+  
+  --history-drawer-bg: rgba(255, 255, 255, 0.98);
+  --history-item-hover: rgba(0, 0, 0, 0.02);
+  --history-item-border: rgba(0, 0, 0, 0.05);
+}
+
+/* Base Resets & Layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-app);
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  transition: background var(--transition-slow);
+}
+
+/* Background Blobs (Motion Design) */
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatBlobs 20s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  width: 450px;
+  height: 450px;
+  background: var(--bg-blob-1);
+  top: -10%;
+  left: 10%;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--bg-blob-2);
+  bottom: -10%;
+  right: 10%;
+  animation-delay: -10s;
+}
+
+@keyframes floatBlobs {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, -40px) scale(1.1);
+  }
+  100% {
+    transform: translate(-30px, 50px) scale(0.95);
+  }
+}
+
+/* App Container */
+.app-container {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 380px;
+  padding: 16px;
+  perspective: 1000px;
+}
+
+/* Main Calculator Card (Glassmorphic) */
+.calculator-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform var(--transition-normal), 
+              background var(--transition-slow),
+              box-shadow var(--transition-slow),
+              border var(--transition-slow);
+}
+
+.calculator-card:hover {
+  transform: translateY(-4px) rotateX(1.5deg) rotateY(-0.5deg);
+}
+
+/* Header */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 18px;
+  color: #22d3ee;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+  animation: pulseLogo 3s infinite ease-in-out;
+}
+
+@keyframes pulseLogo {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 5px #22d3ee); }
+}
+
+.logo-text {
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--key-action-text) 0%, var(--key-operator-text) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.control-btn {
+  background: var(--control-btn-bg);
+  border: 1px solid transparent;
+  color: var(--control-btn-text);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.control-btn:hover {
+  background: var(--control-btn-hover-bg);
+  color: var(--control-btn-hover-text);
+  transform: scale(1.05);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.control-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Display Screen */
+.calc-display {
+  background: var(--display-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  word-wrap: break-word;
+  word-break: break-all;
+  transition: all var(--transition-slow);
+}
+
+.formula-screen {
+  font-size: 15px;
+  color: var(--display-text-formula);
+  min-height: 22px;
+  margin-bottom: 6px;
+  text-align: right;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.input-screen {
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--display-text-main);
+  text-align: right;
+  width: 100%;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* Firefox */
+}
+
+.input-screen::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+/* Keypad Grid */
+.calc-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.key {
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  height: 60px;
+  outline: none;
+  transition: transform 0.1s ease, box-shadow var(--transition-fast), background var(--transition-fast), border var(--transition-fast);
+}
+
+.key:active {
+  transform: scale(0.93) translateY(2px);
+}
+
+/* Key Custom Colors */
+.digit-key {
+  background: var(--key-digit-bg);
+  color: var(--key-digit-text);
+  border-color: var(--key-digit-border);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.digit-key:hover {
+  background: var(--key-digit-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.double-width {
+  grid-column: span 2;
+}
+
+.operator-key {
+  background: var(--key-operator-bg);
+  color: var(--key-operator-text);
+  border-color: var(--key-operator-border);
+  font-size: 24px;
+}
+
+.operator-key:hover {
+  background: var(--key-operator-hover);
+  box-shadow: var(--key-operator-glow);
+}
+
+.action-key {
+  background: var(--key-action-bg);
+  color: var(--key-action-text);
+  border-color: var(--key-action-border);
+}
+
+.action-key:hover {
+  background: var(--key-action-hover);
+}
+
+.equals-key {
+  background: var(--key-equals-bg);
+  color: var(--key-equals-text);
+  border-color: var(--key-equals-border);
+  font-size: 24px;
+}
+
+.equals-key:hover {
+  background: var(--key-equals-hover);
+  box-shadow: var(--key-equals-glow);
+}
+
+.font-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* History Drawer Panel */
+.history-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80%;
+  height: 100%;
+  background: var(--history-drawer-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-left: 1px solid var(--card-border);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: translateX(101%);
+  transition: transform var(--transition-normal);
+  z-index: 10;
+}
+
+.history-panel.open {
+  transform: translateX(0);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--history-item-border);
+  padding-bottom: 12px;
+}
+
+.history-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--display-text-main);
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0.8;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.text-btn:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.history-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.empty-history {
+  color: var(--display-text-formula);
+  font-size: 14px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.history-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--history-item-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.history-item:hover {
+  background: var(--history-item-hover);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.02);
+}
+
+.history-item-formula {
+  font-size: 13px;
+  color: var(--display-text-formula);
+}
+
+.history-item-result {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--display-text-main);
+  margin-top: 4px;
+}
+
+/* Footer & Debugging Status (Instructional Details) */
+.app-footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 8px 16px;
+  border-radius: var(--radius-xl);
+  font-size: 13px;
+  color: var(--display-text-formula);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+}
+
+/* Offline state (flashing red) */
+.status-offline {
+  background-color: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: blinkRed 1.5s infinite ease-in-out;
+}
+
+@keyframes blinkRed {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 12px #ef4444; }
+}
+
+/* Online state (pulsing green) */
+.status-online {
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseGreen 2s infinite ease-in-out;
+}
+
+@keyframes pulseGreen {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 12px #10b981; }
+}
+
+.hints {
+  font-size: 11px;
+  color: var(--display-text-formula);
+  opacity: 0.7;
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CosmoCalc - Premium Glassmorphic Calculator</title>
+  <!-- Google Fonts: Outfit for sleek, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- JavaScript (Intentionally looking for js/script.js which is placed in the wrong folder scripts/) -->
+  <script src="js/script.js" defer></script>
+</head>
+<body class="dark-theme">
+  <!-- Interactive background blobs to emphasize Glassmorphism depth -->
+  <div class="bg-glow blob-1"></div>
+  <div class="bg-glow blob-2"></div>
+  
+  <div class="app-container">
+    <!-- Main Calculator Shell -->
+    <main class="calculator-card">
+      <!-- Calculator Header -->
+      <header class="calc-header">
+        <div class="brand">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">CosmoCalc</span>
+        </div>
+        
+        <div class="header-controls">
+          <!-- History Button -->
+          <button id="history-toggle" class="control-btn" title="View History" aria-label="Toggle calculation history">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </button>
+          
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="control-btn" title="Switch Theme" aria-label="Toggle light/dark theme">
+            <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Calculator Display -->
+      <section class="calc-display" aria-label="Calculator screen">
+        <div class="formula-screen" id="formula-display" aria-live="polite"></div>
+        <div class="input-screen" id="main-display" aria-live="polite">0</div>
+      </section>
+
+      <!-- Calculator Keypad -->
+      <section class="calc-keypad" aria-label="Calculator keys">
+        <!-- Row 1 -->
+        <button class="key action-key" data-action="clear">C</button>
+        <button class="key action-key" data-action="toggle-sign">±</button>
+        <button class="key action-key" data-action="percent">%</button>
+        <button class="key operator-key" data-operator="divide">÷</button>
+
+        <!-- Row 2 -->
+        <button class="key digit-key">7</button>
+        <button class="key digit-key">8</button>
+        <button class="key digit-key">9</button>
+        <button class="key operator-key" data-operator="multiply">×</button>
+
+        <!-- Row 3 -->
+        <button class="key digit-key">4</button>
+        <button class="key digit-key">5</button>
+        <button class="key digit-key">6</button>
+        <button class="key operator-key" data-operator="subtract">−</button>
+
+        <!-- Row 4 -->
+        <button class="key digit-key">1</button>
+        <button class="key digit-key">2</button>
+        <button class="key digit-key">3</button>
+        <button class="key operator-key" data-operator="add">+</button>
+
+        <!-- Row 5 -->
+        <button class="key digit-key double-width">0</button>
+        <button class="key digit-key">.</button>
+        <button class="key action-key font-icon" data-action="backspace" aria-label="Backspace">
+          <svg class="key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0 -2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+        <button class="key equals-key" data-action="calculate">=</button>
+      </section>
+
+      <!-- Sliding History Panel Drawer -->
+      <section class="history-panel" id="history-drawer" aria-label="Calculation history">
+        <div class="history-header">
+          <h3>Calculation History</h3>
+          <button id="clear-history" class="text-btn">Clear All</button>
+        </div>
+        <div class="history-list" id="history-items">
+          <div class="empty-history">No calculations yet</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dev/Debugging Status Indicator (only active once script.js runs) -->
+    <footer class="app-footer">
+      <div class="status-indicator">
+        <span class="status-dot status-offline" id="status-dot"></span>
+        <span class="status-text" id="status-text">Script Status: Offline (JavaScript 404)</span>
+      </div>
+      <p class="hints">Tip: Check developer tools (F12) console for errors.</p>
+    </footer>
+  </div>
+</body>
+</html>
